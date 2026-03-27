@@ -11,7 +11,8 @@ PLATFORMS = [
     Platform.BINARY_SENSOR,
     Platform.SWITCH,
     Platform.NUMBER,
-    Platform.SELECT,  # Yeni ekledik
+    Platform.SELECT,
+    Platform.CLIMATE,
 ]
 
 DEFAULT_SCAN_INTERVAL = 3

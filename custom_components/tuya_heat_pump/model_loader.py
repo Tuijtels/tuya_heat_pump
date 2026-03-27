@@ -40,6 +40,7 @@ async def async_load_model_mapping(hass: HomeAssistant, model_id: str = None) ->
                 "switches": getattr(model_module, "SWITCH_TYPES", {}),
                 "numbers": getattr(model_module, "NUMBER_TYPES", {}),
                 "selects": getattr(model_module, "SELECT_TYPES", {}),
+                "climate": getattr(model_module, "CLIMATE_CONFIG", {}),
                 "model_id": model_id,
                 "model_name": getattr(model_module, "MODEL_NAME", f"Model {model_id}")
             }
@@ -63,6 +64,7 @@ def _create_empty_mapping(model_id: str) -> Dict[str, Any]:
         "switches": {},
         "numbers": {},
         "selects": {},
+        "climate": {},
         "model_id": model_id,
         "model_name": "Unknown Model"
     }
@@ -92,6 +94,11 @@ def load_model_mapping(model_id: str = None) -> Dict[str, Any]:
                     NUMBER_TYPES,
                     SELECT_TYPES
                 )
+                # Import optional climate config
+                try:
+                    from .models.default import CLIMATE_CONFIG
+                except ImportError:
+                    CLIMATE_CONFIG = {}
                 
                 mapping = {
                     "sensors": SENSOR_TYPES,
@@ -99,6 +106,7 @@ def load_model_mapping(model_id: str = None) -> Dict[str, Any]:
                     "switches": SWITCH_TYPES,
                     "numbers": NUMBER_TYPES,
                     "selects": SELECT_TYPES,
+                    "climate": CLIMATE_CONFIG,
                     "model_id": model_id,
                     "model_name": "Default Model"
                 }
@@ -120,6 +128,7 @@ def load_model_mapping(model_id: str = None) -> Dict[str, Any]:
                 "switches": getattr(module, "SWITCH_TYPES", {}),
                 "numbers": getattr(module, "NUMBER_TYPES", {}),
                 "selects": getattr(module, "SELECT_TYPES", {}),
+                "climate": getattr(module, "CLIMATE_CONFIG", {}),
                 "model_id": model_id,
                 "model_name": getattr(module, "MODEL_NAME", f"Model {model_id}")
             }
@@ -138,6 +147,7 @@ def load_model_mapping(model_id: str = None) -> Dict[str, Any]:
                     "switches": getattr(module, "SWITCH_TYPES", {}),
                     "numbers": getattr(module, "NUMBER_TYPES", {}),
                     "selects": getattr(module, "SELECT_TYPES", {}),
+                    "climate": getattr(module, "CLIMATE_CONFIG", {}),
                     "model_id": model_id,
                     "model_name": getattr(module, "MODEL_NAME", f"Model {model_id}")
                 }
@@ -160,6 +170,7 @@ def load_model_mapping(model_id: str = None) -> Dict[str, Any]:
         "switches": {},
         "numbers": {},
         "selects": {},
+        "climate": {},
         "model_id": model_id,
         "model_name": "Unknown Model"
     }

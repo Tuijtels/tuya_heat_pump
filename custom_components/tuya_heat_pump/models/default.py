@@ -319,3 +319,33 @@ SELECT_TYPES = {
         "conversion": "value"
     }
 }
+
+# Climate Config
+CLIMATE_CONFIG = {
+    "switch_code": "switch",
+    "work_mode_code": "work_mode",
+    "current_temp_code": "in_water_temp",
+    "temp_set_codes": {
+        "cool": "cool_temp_set",
+        "heat": "heat_temp_set",
+        "auto": "auto_temp_set",
+        "hot_water": "hot_water_temp_set",
+        "cool_hot_water": "cool_temp_set",
+        "heat_hot_water": "heat_temp_set",
+        "auto_dhw": "auto_temp_set",
+    },
+    "work_mode_options": {
+        "cool": "Cool",
+        "heat": "Heat",
+        "auto": "Auto",
+        "hot_water": "Hot Water",
+        "cool_hot_water": "Cool & Hot Water",
+        "heat_hot_water": "Heat & Hot Water",
+        "auto_dhw": "Auto DHW",
+    },
+    "temp_step": 1.0,
+    "min_temp": 7.0,
+    "max_temp": 65.0,
+    "temp_conversion": "value / 10",
+    "temp_api_conversion": "value * 10",
+}
